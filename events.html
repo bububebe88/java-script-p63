@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+</head>
+<body>
+    <h1>Події</h1>
+    <p>Події - це повідомлення про певні зміни, що відбуваються протягом роботи програми.
+        Події поділяються за багатьма ознаками і становлять великий набір.
+        Наприклад, події UI - це події, що відбуваються у взаємодії користувача з інтерфейсом програми.
+        Події життєвого циклу - проходять у певні моменти життя програми:запуск, прорисовка, готовність до прийому UI подій, завершення роботи.
+
+    </p>
+    <p>
+        Обробники(слухачі) подій - це функції, що виконуються у відповідь на певну подію.
+        Для того, щоб стати обробником, скрипт має "підписатись" на подію.
+    </p>
+    <ul>
+        <li>за допомогою атрибута тега &lt;button onclick = "..."</li>
+        <li>за допомогою властивості елементу: elem.onclick = "..."</li>
+        <li>за допомогою запуску підписки: elem.addEventListener("click", "...");</li>
+    </ul>
+    <div style ="width: 100px; height: 100px; border:1px solid black;"
+    onclick="alert('click detected')"> не натискай на мене </div>
+     <div style ="width: 100px; height: 100px; border:1px solid black;"
+    id = "block2" on> не наводься на мене</div>
+    <div style ="width: 100px; height: 100px; border:1px solid black;"
+    id = "block3"> не наводься на мене</div>
+     <div style ="width: 900px; height: 500px; border:1px solid black;">
+    <div style =margin:100px 0 0 100px; width: 50px; height: 50px; border-radius: 50%; background:blue;"
+    id = "block4"> </div>
+    </div>
+    <script>
+        block4.ocnclick = function() {
+            alert("+1");
+        }
+        setInterval(
+            function() {
+                let x = Math.round(Math.random()*800);
+                let y = Math.round(Math.random()*400);
+                block4.style.margin = `${y}px 0 0 ${x}px`;
+            }, 2000
+        );
+
+        block2.onmouseenter = function() {
+            alert("On Mouse Enter detected");
+        }
+        block3.addEventListener('mouseenter', function() {
+            block3.style['background'] = "url('angry.jpg')" no-repeat center / cover;
+        });
+        block3.onmouseleave = function() {
+           block3.style['background'] = "none";
+        }
+    </script>
+</body>
+</html>
